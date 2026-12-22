@@ -104,9 +104,8 @@ def test_cli_default_format_is_txt(httpx_mock: HTTPXMock, capsys):
 
 
 def test_cli_does_not_duplicate_title_in_markdown(httpx_mock: HTTPXMock, capsys):
-    """trafilatura's markdown body includes the article's H1; the CLI
-    must not also prepend the metadata title on top of it. Past bug:
-    TTS read the title twice."""
+    """trafilatura's markdown body includes the H1, so the CLI must not prepend
+    another."""
     httpx_mock.add_response(
         url="https://foo.substack.com/p/post-slug",
         text=_ARTICLE_HTML,
@@ -126,14 +125,10 @@ def test_cli_txt_default_does_not_duplicate_title(httpx_mock: HTTPXMock, capsys)
     rc = cli.main(["https://foo.substack.com/p/post-slug"])
     assert rc == 0
     out = capsys.readouterr().out
-    # The title text appears at most twice across the output (line 1
-    # = title; sometimes title also occurs naturally inside body
-    # references). What we're guarding against is the
-    # title-as-line-1-AND-title-as-line-3 pattern.
+    # The title can also occur inside the body; the guard is against the title
+    # repeated as the next non-blank line.
     lines = [ln for ln in out.split("\n") if ln.strip()]
     if len(lines) >= 2:
-        # First line is the title, second non-blank line must NOT also
-        # be just the title (i.e., the article body has real content)
         assert lines[0].strip() != lines[1].strip(), (
             f"title duplicated on consecutive non-blank lines: {lines[:3]}"
         )

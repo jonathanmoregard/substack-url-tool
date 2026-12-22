@@ -53,14 +53,9 @@ def _fallback_title(url: str) -> str:
 
 
 def _strip_leading_title_line(body: str, title: str) -> str:
-    """trafilatura emits the article's own H1 inside the body, so prepending
-    the metadata-derived title produces a duplicate that survives all the
-    way to TTS (the narrator literally reads the title twice). If the body
-    begins with the title line — with or without markdown `#` prefix —
-    strip it so the caller can prepend a single canonical title.
-
-    Match is case-insensitive after stripping markdown leading `#` and
-    whitespace; a trailing period or hash-count mismatch doesn't break it.
+    """Drop the body's first line if it is the title: trafilatura includes the
+    article's own H1, and the caller prepends the title itself. The match ignores
+    case, leading `#`s and surrounding whitespace.
     """
     if not title:
         return body
@@ -70,7 +65,6 @@ def _strip_leading_title_line(body: str, title: str) -> str:
     title_normalized = title.strip().casefold()
     if first_normalized != title_normalized:
         return body
-    # Drop the duplicate first line and any blank lines immediately after.
     return rest.lstrip("\n")
 
 
