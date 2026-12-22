@@ -47,7 +47,7 @@ def detect_paywall(html: str) -> bool:
 
 
 def clean_substack(text: str) -> str:
-    """Strip CTAs, footnote markers, collapse 3+ blank lines."""
+    """Strip CTAs and footnote markers; collapse runs of blank lines to one."""
     out: list[str] = []
     prev_blank = False
     for raw in text.split("\n"):

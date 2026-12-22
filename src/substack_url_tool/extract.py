@@ -13,10 +13,8 @@ class ExtractionError(RuntimeError):
 
 
 def extract_article(html: str, output_format: Format = "txt") -> tuple[str, str]:
-    """Returns (title, body). `output_format` selects 'txt' or 'markdown'.
-
-    Markdown preserves bold/italic/headers/lists/blockquotes — needed downstream
-    when a prose-decorate stage maps those structural cues to TTS prosody tags.
+    """Returns (title, body). Markdown keeps bold, italics, headers and lists for a
+    later prose-decorate stage. trafilatura drops the `>` of a blockquote.
     """
     body = trafilatura.extract(
         html,
