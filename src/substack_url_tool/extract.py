@@ -13,8 +13,8 @@ class ExtractionError(RuntimeError):
 
 
 def extract_article(html: str, output_format: Format = "txt") -> tuple[str, str]:
-    """Returns (title, body). Markdown keeps bold, italics, headers, lists and
-    blockquotes for a later prose-decorate stage.
+    """Returns (title, body). Markdown keeps bold, italics, headers and lists for a
+    later prose-decorate stage. trafilatura drops the `>` of a blockquote.
     """
     body = trafilatura.extract(
         html,

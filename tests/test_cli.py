@@ -104,8 +104,8 @@ def test_cli_default_format_is_txt(httpx_mock: HTTPXMock, capsys):
 
 
 def test_cli_does_not_duplicate_title_in_markdown(httpx_mock: HTTPXMock, capsys):
-    """trafilatura's markdown body includes the H1, so the CLI must not prepend
-    another."""
+    """trafilatura's markdown body includes the H1, so the CLI must drop it before
+    prepending its own."""
     httpx_mock.add_response(
         url="https://foo.substack.com/p/post-slug",
         text=_ARTICLE_HTML,
